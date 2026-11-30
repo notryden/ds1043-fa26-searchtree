@@ -1,9 +1,8 @@
 """A Simple Binary Search Tree Object"""
-# import dataclasses
 
-# @dataclasses
+
 class Node:
-    def __init__(self, value: int = None, parent = None, depth: int = 0):
+    def __init__(self, value: int = None, parent=None, depth: int = 0):
         self.value: int = value
         self.parent: Node = parent
         self.left: Node = None
@@ -13,23 +12,24 @@ class Node:
     def __repr__(self) -> str:
         return ""
 
-    def __eq__(self, value: object, /) -> bool:
-        return True
+    def __eq__(self, other) -> bool:
+        return self.value == other
 
     def __lt__(self, other) -> bool:
-        return True
+        return self.value < other
 
     def __gt__(self, other) -> bool:
-        return True
+        return self.value > other
 
     def __le__(self, other) -> bool:
-        return True
+        return self.value <= other
 
     def __ge__(self, other) -> bool:
-        return True
+        return self.value >= other
 
     def traverse(self, depths: bool = False):
         return
+
 
 class SearchTree:
     def __init__(self, *args):
