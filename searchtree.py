@@ -6,7 +6,7 @@ from collections.abc import Iterable, Generator, MutableSet
 class Node:
     """A node for usage in a binary search tree"""
 
-    def __init__(self, value, parent=None, depth=0):
+    def __init__(self, value, parent = None, depth: int = 0):
         self.value = value
         self.parent = parent
         self.left = None
@@ -34,7 +34,7 @@ class Node:
             + f" left={self.left.value}, right={self.right.value})"
         )
 
-    def traverse(self, depths=False):
+    def traverse(self, depths: bool = False):
         """Produce an in-order traversal of this node's children, yielding values or tuples of (value, depth) if depths is true"""
         # traverse the left side
         if depths:
@@ -72,6 +72,26 @@ class SearchTree(MutableSet):
 
     def add(self, value) -> None:
         """Insert a value into the tree"""
+        current = self._root
+        while True:
+            if current.depth > 0:
+                if value == current.value:
+                    return
+                elif value < current.value:
+                    current = current.left
+                elif value > current.value:
+                    current = current.right
+            break
+        if value == current.value:
+            return
+        elif value < current.value:
+            current.left = Node(value = value)
+            current.depth += 1
+            self._length += 1
+        elif value > current.value:
+            current.right = Node(value = value)
+            current.depth += 1
+            self._length += 1
         return
 
     def discard(self, value) -> None:
